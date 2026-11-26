@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OtoCheck Makassar — Jasa Inspeksi Mobil Profesional</title>
+  <meta name="description" content="Jasa inspeksi mobil profesional di Makassar. Datang ke lokasi Anda, 150+ titik pemeriksaan, laporan jujur untuk negosiasi mobil bekas.">
+  <meta name="theme-color" content="#FEF6E4">
+  <meta property="og:title" content="OtoCheck Makassar — Jasa Inspeksi Mobil Profesional">
+  <meta property="og:description" content="Kenali kondisi mobil sebelum Anda bayar. Inspeksi datang ke lokasi, laporan detail, membantu nego dengan percaya diri.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Font: Archivo Black (display) + Space Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #FEF6E4;
+      --yellow: #FFD02F;
+      --lime: #B8F135;
+      --pink: #FF90E8;
+      --cyan: #7DE1FF;
+      --orange: #FF6B35;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    ::selection { background: var(--yellow); color: var(--ink); }
+
+    .display { font-family: 'Archivo Black', 'Space Grotesk', sans-serif; letter-spacing: .01em; }
+
+    /* ===== Blok brutal ===== */
+    .brutal { border: 3px solid var(--ink); }
+    .brutal-2 { border: 2px solid var(--ink); }
+    .shadow-b { box-shadow: 7px 7px 0 var(--ink); }
+    .shadow-b-sm { box-shadow: 4px 4px 0 var(--ink); }
+    .shadow-b-lg { box-shadow: 11px 11px 0 var(--ink); }
+
+    .bg-yellow { background-color: var(--yellow); }
+    .bg-lime { background-color: var(--lime); }
+    .bg-pink { background-color: var(--pink); }
+    .bg-cyan { background-color: var(--cyan); }
+    .bg-orange { background-color: var(--orange); }
+    .bg-paper { background-color: var(--paper); }
+
+    /* Efek "tertekan" saat hover/klik */
+    .press { transition: transform .13s ease, box-shadow .13s ease; }
+    .press:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink) !important; }
+    .press:active { transform: translate(7px, 7px); box-shadow: 0 0 0 var(--ink) !important; }
+
+    /* Link nav: jadi blok kuning saat hover */
+    .navlink { border: 3px solid transparent; transition: all .12s ease; }
+    .navlink:hover { border-color: var(--ink); background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+
+    /* Chip label kecil */
+    .chip {
+      display: inline-flex; align-items: center; gap: .4rem;
+      border: 2px solid var(--ink); padding: .18rem .55rem;
+      font-weight: 700; font-size: 11px; line-height: 1.3; text-transform: uppercase;
+    }
+
+    /* Pola titik di hero */
+    .dotgrid {
+      background-image: radial-gradient(rgba(17,17,17,.13) 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 30%, transparent 75%);
+    }
+
+    /* Marquee */
+    .marquee { overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-flex; width: max-content; animation: marquee 26s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Reveal saat scroll */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1); }
+    .reveal.revealed { opacity: 1; transform: none; }
+
+    /* FAQ accordion */
+    summary::-webkit-details-marker { display: none; }
+    summary { list-style: none; }
+    details .faq-icon { transition: transform .2s ease; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    details[open] { background: var(--yellow); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .marquee-track { animation: none; }
+      .press, .press:hover, .press:active { transition: none; }
+    }
+  </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b-[3px] border-black bg-paper">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <span class="grid h-9 w-9 place-items-center border-[3px] border-black bg-yellow shadow-[3px_3px_0_#111]">
+          <i class="fa-solid fa-car-side text-black"></i>
+        </span>
+        <span class="display text-lg text-black">OTOCHECK</span>
+        <span class="chip -rotate-3 bg-pink">MKS</span>
+      </a>
+
+      <div class="hidden items-center gap-2 md:flex">
+        <a href="#layanan" class="navlink px-3 py-1.5 text-sm font-bold uppercase">Layanan</a>
+        <a href="#cara-kerja" class="navlink px-3 py-1.5 text-sm font-bold uppercase">Cara Kerja</a>
+        <a href="#paket" class="navlink px-3 py-1.5 text-sm font-bold uppercase">Paket</a>
+        <a href="#faq" class="navlink px-3 py-1.5 text-sm font-bold uppercase">FAQ</a>
+      </div>
+
+      <a data-wa href="#" class="press hidden items-center gap-2 border-[3px] border-black bg-yellow px-5 py-2.5 text-sm font-extrabold uppercase text-black shadow-[5px_5px_0_#111] md:inline-flex">
+        <i class="fa-brands fa-whatsapp text-lg"></i>Booking WA
+      </a>
+
+      <button id="menu-btn" aria-label="Buka menu" aria-expanded="false" class="grid h-10 w-10 place-items-center border-[3px] border-black bg-white shadow-[3px_3px_0_#111] transition active:translate-x-[3px] active:translate-y-[3px] active:shadow-none md:hidden">
+        <i class="fa-solid fa-bars text-black"></i>
+      </button>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="hidden border-t-[3px] border-black bg-paper px-5 py-4 md:hidden">
+      <div class="flex flex-col gap-2">
+        <a href="#layanan" class="menu-link border-[3px] border-black bg-white px-4 py-3 text-sm font-bold uppercase shadow-[4px_4px_0_#111]">Layanan</a>
+        <a href="#cara-kerja" class="menu-link border-[3px] border-black bg-white px-4 py-3 text-sm font-bold uppercase shadow-[4px_4px_0_#111]">Cara Kerja</a>
+        <a href="#paket" class="menu-link border-[3px] border-black bg-white px-4 py-3 text-sm font-bold uppercase shadow-[4px_4px_0_#111]">Paket</a>
+        <a href="#faq" class="menu-link border-[3px] border-black bg-white px-4 py-3 text-sm font-bold uppercase shadow-[4px_4px_0_#111]">FAQ</a>
+        <a data-wa href="#" class="mt-2 inline-flex items-center justify-center gap-2 border-[3px] border-black bg-yellow px-5 py-3.5 font-extrabold uppercase text-black shadow-[5px_5px_0_#111]">
+          <i class="fa-brands fa-whatsapp text-lg"></i>Booking WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section id="beranda" class="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-20">
+    <div class="dotgrid pointer-events-none absolute inset-0"></div>
+
+    <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.05fr_.95fr]">
+      <!-- Kiri: copy -->
+      <div class="reveal">
+        <span class="chip -rotate-1 bg-white shadow-[3px_3px_0_#111]">
+          <i class="fa-solid fa-location-dot text-black"></i>Melayani Makassar &amp; sekitarnya
+        </span>
+
+        <h1 class="display mt-7 text-4xl uppercase leading-[1.08] text-black md:text-[3.4rem]">
+          Kenali kondisi mobil
+          <span class="mt-2 inline-block -rotate-1 border-[3px] border-black bg-yellow px-3 shadow-[5px_5px_0_#111]">sebelum</span>
+          <span class="inline-block rotate-1 border-[3px] border-black bg-pink px-3 shadow-[5px_5px_0_#111]">anda bayar.</span>
+        </h1>
+
+        <p class="mt-7 max-w-xl text-base font-medium leading-relaxed text-black/70 md:text-lg">
+          Jasa inspeksi mobil profesional di Makassar. Kami datang ke lokasi Anda,
+          memeriksa 150+ titik, dan memberikan laporan jujur — supaya Anda nego
+          dengan percaya diri, bukan menebak-nebak.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+          <a data-wa href="#" class="press inline-flex items-center justify-center gap-2.5 border-[3px] border-black bg-yellow px-7 py-4 font-extrabold uppercase text-black shadow-[6px_6px_0_#111]">
+            <i class="fa-brands fa-whatsapp text-xl"></i>Booking via WhatsApp
+          </a>
+          <a href="#paket" class="press inline-flex items-center justify-center gap-2 border-[3px] border-black bg-white px-7 py-4 font-extrabold uppercase text-black shadow-[6px_6px_0_#111]">
+            Lihat Paket<i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Statistik -->
+        <div class="mt-12 grid max-w-md grid-cols-3 gap-4">
+          <div class="-rotate-1 border-[3px] border-black bg-lime p-3 shadow-[4px_4px_0_#111]">
+            <p class="display text-3xl text-black"><span data-count="500" data-suffix="+">0</span></p>
+            <p class="mt-1 text-[11px] font-bold uppercase text-black/70">Unit diperiksa</p>
+          </div>
+          <div class="rotate-1 border-[3px] border-black bg-pink p-3 shadow-[4px_4px_0_#111]">
+            <p class="display text-3xl text-black"><span data-count="4.9" data-decimals="1">0</span><i class="fa-solid fa-star ml-1 text-base"></i></p>
+            <p class="mt-1 text-[11px] font-bold uppercase text-black/70">Rating klien</p>
+          </div>
+          <div class="-rotate-1 border-[3px] border-black bg-cyan p-3 shadow-[4px_4px_0_#111]">
+            <p class="display text-3xl text-black"><span data-count="100" data-suffix="%">0</span></p>
+            <p class="mt-1 text-[11px] font-bold uppercase text-black/70">Independen</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: mock laporan inspeksi -->
+      <div class="reveal relative mx-auto w-full max-w-md" style="transition-delay:150ms">
+        <div class="relative -rotate-1 border-[3px] border-black bg-white p-6 shadow-[9px_9px_0_#111]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="chip -rotate-2 bg-yellow shadow-[3px_3px_0_#111]">Laporan Inspeksi</span>
+            <span class="chip bg-lime shadow-[3px_3px_0_#111]">
+              <span class="h-1.5 w-1.5 rounded-full bg-black"></span>Selesai
+            </span>
+          </div>
+
+          <p class="display mt-5 text-lg text-black">Toyota Avanza 1.5 G</p>
+          <p class="text-sm font-semibold text-black/60">2019 • 87.000 km • Manual</p>
+
+          <!-- Skor -->
+          <div class="mt-5 border-2 border-black bg-paper p-4">
+            <div class="flex items-end justify-between">
+              <p class="display text-4xl leading-none text-black"><span data-count="87">0</span><span class="text-base text-black/50">/100</span></p>
+              <span class="chip bg-lime">Kondisi Baik</span>
+            </div>
+            <div class="mt-3 h-4 border-2 border-black bg-white">
+              <div class="h-full w-[87%] border-r-2 border-black bg-orange"></div>
+            </div>
+          </div>
+
+          <!-- Temuan -->
+          <ul class="mt-5 space-y-2.5">
+            <li class="flex items-center justify-between gap-3 border-2 border-black bg-white px-3 py-2.5">
+              <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fa-solid fa-gears w-4 text-center"></i>Mesin &amp; transmisi</span>
+              <span class="chip bg-lime">Baik</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 border-2 border-black bg-white px-3 py-2.5">
+              <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fa-solid fa-car-side w-4 text-center"></i>Eksterior &amp; bodi</span>
+              <span class="chip bg-yellow">Bekas cat depan</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 border-2 border-black bg-white px-3 py-2.5">
+              <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fa-solid fa-gauge-high w-4 text-center"></i>Kaki-kaki</span>
+              <span class="chip bg-lime">Baik</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 border-2 border-black bg-white px-3 py-2.5">
+              <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fa-solid fa-lightbulb w-4 text-center"></i>Elektrikal</span>
+              <span class="chip bg-lime">Baik</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 border-2 border-black bg-white px-3 py-2.5">
+              <span class="flex items-center gap-2.5 text-sm font-bold"><i class="fa-solid fa-file-lines w-4 text-center"></i>Dokumen</span>
+              <span class="chip bg-cyan">Cocok</span>
+            </li>
+          </ul>
+
+          <div class="mt-5 flex items-center justify-between border-t-[3px] border-black pt-4 text-xs font-bold uppercase">
+            <span class="text-black/60">Inspector: Ilham</span>
+            <span class="chip rotate-1 bg-yellow shadow-[3px_3px_0_#111]">Nego: Rp 4–6 jt</span>
+          </div>
+        </div>
+
+        <!-- Sticker melayang -->
+        <div class="absolute -left-4 top-12 hidden rotate-3 items-center gap-2 border-[3px] border-black bg-cyan px-3.5 py-2.5 shadow-[4px_4px_0_#111] md:flex">
+          <i class="fa-solid fa-list-check"></i>
+          <span class="text-xs font-extrabold uppercase leading-tight">150+ titik<br>dicek</span>
+        </div>
+        <div class="absolute -right-4 bottom-12 hidden -rotate-2 items-center gap-2 border-[3px] border-black bg-pink px-3.5 py-2.5 shadow-[4px_4px_0_#111] md:flex">
+          <i class="fa-solid fa-bolt"></i>
+          <span class="text-xs font-extrabold uppercase leading-tight">Laporan<br>hari itu juga</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee border-y-[3px] border-black bg-black py-3" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="display flex items-center gap-6 pr-6 text-sm uppercase text-[#FEF6E4] md:text-base">
+        <span>150+ Titik Pemeriksaan</span><span class="text-yellow">✦</span>
+        <span>Datang ke Lokasi Anda</span><span class="text-yellow">✦</span>
+        <span>Laporan di Hari yang Sama</span><span class="text-yellow">✦</span>
+        <span>100% Independen</span><span class="text-yellow">✦</span>
+        <span>Nego dengan Fakta, Bukan Perasaan</span><span class="text-yellow">✦</span>
+      </span>
+      <span class="display flex items-center gap-6 pr-6 text-sm uppercase text-[#FEF6E4] md:text-base">
+        <span>150+ Titik Pemeriksaan</span><span class="text-yellow">✦</span>
+        <span>Datang ke Lokasi Anda</span><span class="text-yellow">✦</span>
+        <span>Laporan di Hari yang Sama</span><span class="text-yellow">✦</span>
+        <span>100% Independen</span><span class="text-yellow">✦</span>
+        <span>Nego dengan Fakta, Bukan Perasaan</span><span class="text-yellow">✦</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ================= KEUNGGULAN ================= -->
+  <section id="keunggulan" class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="chip rotate-1 bg-cyan shadow-[3px_3px_0_#111]">Mengapa Kami</span>
+        <h2 class="display mt-4 text-3xl uppercase leading-tight text-black md:text-4xl">Inspeksi yang membuat anda tenang</h2>
+        <p class="mt-4 font-medium text-black/60">Mobil bekas punya banyak cerita. Tugas kami memastikan Anda mendengar ceritanya sebelum menandatangani apa pun.</p>
+      </div>
+
+      <div class="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="press border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <span class="grid h-12 w-12 place-items-center border-[3px] border-black bg-yellow text-xl text-black"><i class="fa-solid fa-list-check"></i></span>
+          <h3 class="display mt-5 text-base uppercase text-black">150+ titik periksa</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Dari mesin sampai kaki-kaki, semua dicek sistematis — bukan sekadar lihat sepintas.</p>
+        </div>
+        <div class="press border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <span class="grid h-12 w-12 place-items-center border-[3px] border-black bg-pink text-xl text-black"><i class="fa-solid fa-file-invoice"></i></span>
+          <h3 class="display mt-5 text-base uppercase text-black">Laporan gampang dibaca</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Dokumentasi foto, temuan prioritas, plus estimasi biaya perbaikan sebagai bahan nego.</p>
+        </div>
+        <div class="press border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <span class="grid h-12 w-12 place-items-center border-[3px] border-black bg-cyan text-xl text-black"><i class="fa-solid fa-location-crosshairs"></i></span>
+          <h3 class="display mt-5 text-base uppercase text-black">Datang ke lokasi</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Rumah, kantor, showroom, atau garasi pemilik — inspeksi sesuai jadwal Anda.</p>
+        </div>
+        <div class="press border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <span class="grid h-12 w-12 place-items-center border-[3px] border-black bg-lime text-xl text-black"><i class="fa-solid fa-scale-balanced"></i></span>
+          <h3 class="display mt-5 text-base uppercase text-black">100% independen</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Kami bukan bagian dari dealer atau penjual. Laporan apa adanya, tanpa dibubuhi rasa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAYANAN / CAKUPAN ================= -->
+  <section id="layanan" class="border-y-[3px] border-black bg-white py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="chip -rotate-1 bg-yellow shadow-[3px_3px_0_#111]">Cakupan Pemeriksaan</span>
+        <h2 class="display mt-4 text-3xl uppercase leading-tight text-black md:text-4xl">Apa saja yang kami cek?</h2>
+        <p class="mt-4 font-medium text-black/60">Pemeriksaan menyeluruh dari ujung bumper ke bumper — dan kolong, dan kertas dokumennya.</p>
+      </div>
+
+      <div class="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="press flex gap-4 border-[3px] border-black bg-paper p-6 shadow-[6px_6px_0_#111]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center border-[3px] border-black bg-yellow text-black"><i class="fa-solid fa-car-side"></i></span>
+          <div>
+            <h3 class="display text-sm uppercase text-black">Eksterior &amp; bodi</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Panel cat, indikasi pengecatan ulang, rangka &amp; struktur kolong.</p>
+          </div>
+        </div>
+        <div class="press flex gap-4 border-[3px] border-black bg-paper p-6 shadow-[6px_6px_0_#111]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center border-[3px] border-black bg-lime text-black"><i class="fa-solid fa-oil-can"></i></span>
+          <div>
+            <h3 class="display text-sm uppercase text-black">Mesin &amp; transmisi</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Kebocoran oli, suara &amp; getaran, performa akselerasi, perpindahan gigi.</p>
+          </div>
+        </div>
+        <div class="press flex gap-4 border-[3px] border-black bg-paper p-6 shadow-[6px_6px_0_#111]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center border-[3px] border-black bg-pink text-black"><i class="fa-solid fa-gauge-high"></i></span>
+          <div>
+            <h3 class="display text-sm uppercase text-black">Kaki-kaki &amp; suspensi</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Sok breaker, tie rod, bearing, kondisi ban &amp; sistem rem.</p>
+          </div>
+        </div>
+        <div class="press flex gap-4 border-[3px] border-black bg-paper p-6 shadow-[6px_6px_0_#111]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center border-[3px] border-black bg-cyan text-black"><i class="fa-solid fa-lightbulb"></i></span>
+          <div>
+            <h3 class="display text-sm uppercase text-black">Elektrikal &amp; interior</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">AC, lampu, power window, audio, sensor &amp; fitur elektronik lain.</p>
+          </div>
+        </div>
+        <div class="press flex gap-4 border-[3px] border-black bg-paper p-6 shadow-[6px_6px_0_#111]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center border-[3px] border-black bg-orange text-black"><i class="fa-solid fa-laptop-code"></i></span>
+          <div>
+            <h3 class="display text-sm uppercase text-black">OBD scanner</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Baca kode error ECU &amp; kondisi sensor mesin secara real-time.</p>
+          </div>
+        </div>
+        <div class="press flex gap-4 border-[3px] border-black bg-paper p-6 shadow-[6px_6px_0_#111]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center border-[3px] border-black bg-yellow text-black"><i class="fa-solid fa-file-lines"></i></span>
+          <div>
+            <h3 class="display text-sm uppercase text-black">Dokumen &amp; riwayat</h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Kecocokan nomor rangka &amp; mesin, STNK/BPKB, riwayat servis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CARA KERJA ================= -->
+  <section id="cara-kerja" class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="chip rotate-1 bg-lime shadow-[3px_3px_0_#111]">Cara Kerja</span>
+        <h2 class="display mt-4 text-3xl uppercase leading-tight text-black md:text-4xl">Dari chat ke laporan, 4 langkah</h2>
+      </div>
+
+      <div class="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <div class="flex items-start justify-between">
+            <span class="grid h-11 w-11 -rotate-3 place-items-center border-[3px] border-black bg-yellow text-black shadow-[3px_3px_0_#111]"><i class="fa-solid fa-comment-dots"></i></span>
+            <span class="display text-4xl text-black/15">01</span>
+          </div>
+          <h3 class="display mt-5 text-base uppercase text-black">Chat &amp; jadwalkan</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Hubungi via WhatsApp, sebutkan mobilnya &amp; lokasinya. Pilih jadwal yang nyaman.</p>
+        </div>
+        <div class="border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <div class="flex items-start justify-between">
+            <span class="grid h-11 w-11 rotate-2 place-items-center border-[3px] border-black bg-cyan text-black shadow-[3px_3px_0_#111]"><i class="fa-solid fa-user-gear"></i></span>
+            <span class="display text-4xl text-black/15">02</span>
+          </div>
+          <h3 class="display mt-5 text-base uppercase text-black">Inspector datang</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Inspektor berpengalaman menuju lokasi Anda dengan peralatan lengkap.</p>
+        </div>
+        <div class="border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <div class="flex items-start justify-between">
+            <span class="grid h-11 w-11 -rotate-2 place-items-center border-[3px] border-black bg-lime text-black shadow-[3px_3px_0_#111]"><i class="fa-solid fa-stopwatch"></i></span>
+            <span class="display text-4xl text-black/15">03</span>
+          </div>
+          <h3 class="display mt-5 text-base uppercase text-black">Cek menyeluruh</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">45–90 menit, 150+ titik dicek sistematis. Anda boleh ikut menyaksikan.</p>
+        </div>
+        <div class="border-[3px] border-black bg-white p-6 shadow-[7px_7px_0_#111]">
+          <div class="flex items-start justify-between">
+            <span class="grid h-11 w-11 rotate-3 place-items-center border-[3px] border-black bg-pink text-black shadow-[3px_3px_0_#111]"><i class="fa-solid fa-handshake"></i></span>
+            <span class="display text-4xl text-black/15">04</span>
+          </div>
+          <h3 class="display mt-5 text-base uppercase text-black">Laporan &amp; rekomendasi</h3>
+          <p class="mt-2 text-sm font-medium leading-relaxed text-black/60">Terima laporan digital plus rekomendasi harga wajar untuk negosiasi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAKET & HARGA ================= -->
+  <section id="paket" class="border-y-[3px] border-black bg-white py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="chip -rotate-1 bg-pink shadow-[3px_3px_0_#111]">Paket &amp; Harga</span>
+        <h2 class="display mt-4 text-3xl uppercase leading-tight text-black md:text-4xl">Pilih sesuai kebutuhan</h2>
+        <p class="mt-4 font-medium text-black/60">Semua paket termasuk datang ke lokasi dan konsultasi hasil inspeksi.</p>
+      </div>
+
+      <div class="mt-16 grid items-stretch gap-9 lg:grid-cols-3 lg:gap-7">
+        <!-- Paket 1 -->
+        <div class="flex flex-col border-[3px] border-black bg-paper p-7 shadow-[7px_7px_0_#111] lg:mt-8">
+          <h3 class="display text-lg uppercase text-black">Cek Cepat</h3>
+          <p class="mt-1 text-sm font-bold uppercase text-black/50">Screening awal</p>
+          <p class="display mt-5 text-3xl text-black">Rp 150.000<span class="text-sm text-black/50"> /unit</span></p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm font-semibold text-black/80">
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>60+ titik pemeriksaan utama</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Cek mesin, transmisi &amp; eksterior dasar</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Test drive singkat</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Laporan ringkas via WhatsApp</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Durasi ± 45 menit</li>
+          </ul>
+          <a data-wa data-wa-text="Halo, saya tertarik dengan paket Cek Cepat (Rp 150.000). Bisa info lebih lanjut?" href="#"
+             class="press mt-8 inline-flex items-center justify-center gap-2 border-[3px] border-black bg-white px-6 py-3.5 font-extrabold uppercase text-black shadow-[5px_5px_0_#111]">
+            <i class="fa-brands fa-whatsapp text-lg"></i>Pilih Cek Cepat
+          </a>
+        </div>
+
+        <!-- Paket 2 (populer) -->
+        <div class="relative z-10 flex -rotate-1 flex-col border-[3px] border-black bg-yellow p-7 shadow-[11px_11px_0_#111]">
+          <span class="absolute -top-4 left-1/2 -translate-x-1/2 rotate-2 border-[3px] border-black bg-pink px-4 py-1 text-xs font-extrabold uppercase text-black shadow-[3px_3px_0_#111]">Paling Populer!</span>
+          <h3 class="display text-lg uppercase text-black">Inspeksi Standar</h3>
+          <p class="mt-1 text-sm font-bold uppercase text-black/60">Terbaik untuk calon pembeli</p>
+          <p class="display mt-5 text-3xl text-black">Rp 350.000<span class="text-sm text-black/60"> /unit</span></p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm font-bold text-black/90">
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>150+ titik pemeriksaan</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Mesin, transmisi, kaki-kaki &amp; elektrikal</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Test drive menyeluruh</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Laporan PDF + dokumentasi foto</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Estimasi biaya perbaikan &amp; rekomendasi nego</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Durasi ± 90 menit</li>
+          </ul>
+          <a data-wa data-wa-text="Halo, saya tertarik dengan paket Inspeksi Standar (Rp 350.000). Bisa info lebih lanjut?" href="#"
+             class="press mt-8 inline-flex items-center justify-center gap-2 border-[3px] border-black bg-black px-6 py-3.5 font-extrabold uppercase text-white shadow-[5px_5px_0_#111]">
+            <i class="fa-brands fa-whatsapp text-lg text-lime"></i>Pilih Standar
+          </a>
+        </div>
+
+        <!-- Paket 3 -->
+        <div class="flex flex-col border-[3px] border-black bg-paper p-7 shadow-[7px_7px_0_#111] lg:mt-8">
+          <h3 class="display text-lg uppercase text-black">Inspeksi Lengkap</h3>
+          <p class="mt-1 text-sm font-bold uppercase text-black/50">Untuk incaran serius</p>
+          <p class="display mt-5 text-3xl text-black">Rp 550.000<span class="text-sm text-black/50"> /unit</span></p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm font-semibold text-black/80">
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>200+ titik pemeriksaan</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Semua cakupan paket Standar</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>OBD scanner (baca kode ECU)</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Cek ketebalan cat &amp; indikasi struktur</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Verifikasi dokumen &amp; riwayat</li>
+            <li class="flex gap-2.5"><i class="fa-solid fa-square-check text-lg"></i>Prioritas jadwal + konsultasi nego 1-on-1</li>
+          </ul>
+          <a data-wa data-wa-text="Halo, saya tertarik dengan paket Inspeksi Lengkap (Rp 550.000). Bisa info lebih lanjut?" href="#"
+             class="press mt-8 inline-flex items-center justify-center gap-2 border-[3px] border-black bg-cyan px-6 py-3.5 font-extrabold uppercase text-black shadow-[5px_5px_0_#111]">
+            <i class="fa-brands fa-whatsapp text-lg"></i>Pilih Lengkap
+          </a>
+        </div>
+      </div>
+
+      <p class="reveal mt-12 text-center text-sm font-semibold text-black/50">
+        * Harga per unit, area Makassar &amp; sekitarnya. Luar area tersedia dengan biaya transport — konfirmasi harga terbaru via WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONI ================= -->
+  <section id="testimoni" class="py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="chip rotate-1 bg-yellow shadow-[3px_3px_0_#111]">Testimoni</span>
+        <h2 class="display mt-4 text-3xl uppercase leading-tight text-black md:text-4xl">Kata mereka yang sudah dicek</h2>
+      </div>
+
+      <div class="mt-14 grid gap-9 md:grid-cols-3 md:gap-7">
+        <figure class="flex flex-col border-[3px] border-black bg-white p-7 shadow-[7px_7px_0_#111]">
+          <div class="flex gap-1.5 text-lg text-black">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="display mt-4 flex-1 text-sm uppercase leading-relaxed text-black">
+            "Mobil incaran kelihatan mulus, tapi laporan nemukan bekas cat di pintu depan. Pakai itu sebagai dasar, saya nego turun Rp 4 juta."
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t-[3px] border-black pt-5">
+            <span class="grid h-11 w-11 -rotate-3 place-items-center border-[3px] border-black bg-lime text-sm font-extrabold uppercase text-black shadow-[3px_3px_0_#111]">RH</span>
+            <div>
+              <p class="display text-sm uppercase text-black">Rahmat H.</p>
+              <p class="text-xs font-bold uppercase text-black/50">Pembeli Honda Brio • Makassar</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="flex flex-col rotate-1 border-[3px] border-black bg-lime p-7 shadow-[7px_7px_0_#111]">
+          <div class="flex gap-1.5 text-lg text-black">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="display mt-4 flex-1 text-sm uppercase leading-relaxed text-black">
+            "Inspektornya komunikatif, sabar menjelaskan tiap temuan. Laporannya rapi lengkap foto. Nego jadi gampang karena ada dasar jelas."
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t-[3px] border-black pt-5">
+            <span class="grid h-11 w-11 rotate-2 place-items-center border-[3px] border-black bg-white text-sm font-extrabold uppercase text-black shadow-[3px_3px_0_#111]">DS</span>
+            <div>
+              <p class="display text-sm uppercase text-black">Dewi S.</p>
+              <p class="text-xs font-bold uppercase text-black/60">Pembeli Toyota Vios • Gowa</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="flex flex-col border-[3px] border-black bg-pink p-7 shadow-[7px_7px_0_#111]">
+          <div class="flex gap-1.5 text-lg text-black">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="display mt-4 flex-1 text-sm uppercase leading-relaxed text-black">
+            "Saya penjual. Tes dulu sebelum pasang harga biar gak ada drama saat calon pembeli bid. Hasilnya deal lancar &amp; percaya diri."
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t-[3px] border-black pt-5">
+            <span class="grid h-11 w-11 -rotate-2 place-items-center border-[3px] border-black bg-white text-sm font-extrabold uppercase text-black shadow-[3px_3px_0_#111]">IR</span>
+            <div>
+              <p class="display text-sm uppercase text-black">Ilham R.</p>
+              <p class="text-xs font-bold uppercase text-black/60">Penjual Pajero • Makassar</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="border-y-[3px] border-black bg-white py-16 md:py-24">
+    <div class="mx-auto max-w-3xl px-5">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="chip -rotate-1 bg-cyan shadow-[3px_3px_0_#111]">FAQ</span>
+        <h2 class="display mt-4 text-3xl uppercase leading-tight text-black md:text-4xl">Pertanyaan yang sering ditanya</h2>
+      </div>
+
+      <div class="reveal mt-12 space-y-5">
+        <details class="border-[3px] border-black bg-paper shadow-[5px_5px_0_#111]">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 p-5">
+            <span class="display text-sm uppercase text-black md:text-base">Apakah inspeksi bisa di luar kota Makassar?</span>
+            <i class="faq-icon fa-solid fa-plus shrink-0 text-xl text-black"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm font-medium leading-relaxed text-black/70">Ya, kami rutin melayani Makassar dan sekitarnya: Gowa, Maros, dan Takalar. Untuk lokasi lebih jauh tetap bisa diatur dengan tambahan biaya transport yang disepakati di awal.</p>
+        </details>
+
+        <details class="border-[3px] border-black bg-paper shadow-[5px_5px_0_#111]">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 p-5">
+            <span class="display text-sm uppercase text-black md:text-base">Berapa lama proses inspeksinya?</span>
+            <i class="faq-icon fa-solid fa-plus shrink-0 text-xl text-black"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm font-medium leading-relaxed text-black/70">Tergantung paket: ± 45 menit untuk Cek Cepat, ± 90 menit untuk Inspeksi Standar, dan sekitar 2 jam untuk Inspeksi Lengkap. Laporan dikirim di hari yang sama setelah pemeriksaan selesai.</p>
+        </details>
+
+        <details class="border-[3px] border-black bg-paper shadow-[5px_5px_0_#111]">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 p-5">
+            <span class="display text-sm uppercase text-black md:text-base">Apakah hasil inspeksi membantu nego harga?</span>
+            <i class="faq-icon fa-solid fa-plus shrink-0 text-xl text-black"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm font-medium leading-relaxed text-black/70">Sangat. Setiap temuan dicatat lengkap dengan estimasi biaya perbaikan. Anda mendapat dasar objektif untuk menawar — bukan sekadar perasaan.</p>
+        </details>
+
+        <details class="border-[3px] border-black bg-paper shadow-[5px_5px_0_#111]">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 p-5">
+            <span class="display text-sm uppercase text-black md:text-base">Apakah hanya calon pembeli yang perlu inspeksi?</span>
+            <i class="faq-icon fa-solid fa-plus shrink-0 text-xl text-black"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm font-medium leading-relaxed text-black/70">Tidak. Penjual juga banyak yang pakai jasa ini untuk menentukan harga jual yang wajar dan menyiapkan jawaban atas pertanyaan calon pembeli. Deal jadi lebih cepat dan transparan.</p>
+        </details>
+
+        <details class="border-[3px] border-black bg-paper shadow-[5px_5px_0_#111]">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 p-5">
+            <span class="display text-sm uppercase text-black md:text-base">Bagaimana cara pembayarannya?</span>
+            <i class="faq-icon fa-solid fa-plus shrink-0 text-xl text-black"></i>
+          </summary>
+          <p class="px-5 pb-5 text-sm font-medium leading-relaxed text-black/70">Pembayaran setelah inspeksi selesai, via transfer bank atau e-wallet. Detail rekening dikirim bersama laporan inspeksi Anda.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section class="px-5 py-16 md:py-24">
+    <div class="reveal relative mx-auto max-w-6xl -rotate-1 border-[3px] border-black bg-orange px-6 py-14 text-center shadow-[11px_11px_0_#111] md:py-20">
+      <span class="display pointer-events-none absolute -left-3 -top-7 rotate-[-8deg] text-5xl text-black/20 md:text-7xl">✦</span>
+      <span class="display pointer-events-none absolute -bottom-8 -right-4 rotate-[10deg] text-5xl text-black/20 md:text-7xl">✦</span>
+      <h2 class="display relative text-3xl uppercase leading-tight text-black md:text-5xl">Jangan deal<br>sebelum dicek.</h2>
+      <p class="relative mx-auto mt-5 max-w-xl font-bold text-black/70">
+        Konsultasi gratis — kirim foto dan keterangan mobil incaran Anda, kami bantu pilih paket yang paling pas.
+      </p>
+      <a data-wa data-wa-text="Halo, saya ingin konsultasi gratis untuk inspeksi mobil." href="#"
+         class="press relative mt-9 inline-flex items-center gap-3 border-[3px] border-black bg-black px-8 py-4 font-extrabold uppercase text-white shadow-[6px_6px_0_#111]">
+        <i class="fa-brands fa-whatsapp text-2xl text-lime"></i>Chat Sekarang — Gratis
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t-[3px] border-black bg-black text-[#FEF6E4]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
+      <div class="md:col-span-2 md:max-w-sm">
+        <a href="#beranda" class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center border-[3px] border-[#FEF6E4] bg-yellow text-black">
+            <i class="fa-solid fa-car-side"></i>
+          </span>
+          <span class="display text-lg text-[#FEF6E4]">OTOCHECK</span>
+        </a>
+        <p class="mt-5 text-sm font-medium leading-relaxed text-[#FEF6E4]/60">
+          Jasa inspeksi mobil profesional di Makassar. Independen, datang ke lokasi, dan berpihak pada kebenaran —
+          supaya setiap deal mobil bekas berdasarkan fakta, bukan untung-untungan.
+        </p>
+      </div>
+
+      <div>
+        <p class="display text-sm uppercase text-yellow">Kontak</p>
+        <ul class="mt-4 space-y-3 text-sm font-semibold text-[#FEF6E4]/80">
+          <li>
+            <a data-wa href="#" class="inline-flex items-center gap-2.5 transition hover:text-yellow">
+              <i class="fa-brands fa-whatsapp w-4 text-center text-lime"></i>0812-3456-7890
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5"><i class="fa-solid fa-clock w-4 text-center text-yellow"></i>Senin–Sabtu, 08.00–17.00 WITA</li>
+          <li class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot w-4 text-center text-yellow"></i>Makassar, Sulawesi Selatan</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="display text-sm uppercase text-yellow">Area Layanan</p>
+        <ul class="mt-4 space-y-3 text-sm font-semibold text-[#FEF6E4]/80">
+          <li>Makassar &amp; sekitarnya</li>
+          <li>Gowa</li>
+          <li>Maros</li>
+          <li>Takalar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t-[3px] border-[#FEF6E4]/20 py-6 text-center text-xs font-bold uppercase text-[#FEF6E4]/50">
+      © <span id="year">2026</span> OtoCheck Makassar — Jasa Inspeksi Mobil
+    </div>
+  </footer>
+
+  <!-- Tombol WhatsApp melayang -->
+  <a data-wa href="#" aria-label="Chat WhatsApp"
+     class="press fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center border-[3px] border-black bg-green-500 text-2xl text-white shadow-[5px_5px_0_#111]">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="chip absolute -right-3 -top-3 rotate-3 bg-yellow shadow-[2px_2px_0_#111]">Chat!</span>
+  </a>
+
+  <script>
+    // ================================================================
+    // KONFIGURASI — GANTI BAGIAN INI SAAT PUBLISH
+    // ================================================================
+    const WA_NUMBER = "6281234567890"; // GANTI: nomor WhatsApp tujuan (format 62xxx, tanpa tanda +)
+    const WA_TEXT_DEFAULT = "Halo, saya ingin konsultasi & booking inspeksi mobil.";
+    // ================================================================
+
+    // Bangun semua link WhatsApp dari konfigurasi di atas
+    document.querySelectorAll("a[data-wa]").forEach(a => {
+      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.waText || WA_TEXT_DEFAULT)}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+
+    // Menu mobile
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIcon = menuBtn.querySelector("i");
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle("hidden", !open);
+      menuBtn.setAttribute("aria-expanded", open);
+      menuIcon.className = open ? "fa-solid fa-xmark text-black" : "fa-solid fa-bars text-black";
+    }
+    menuBtn.addEventListener("click", () => setMenu(mobileMenu.classList.contains("hidden")));
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+    // Animasi reveal saat elemen masuk viewport
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Angka statistik menghitung naik
+    function countUp(el) {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const suffix = el.dataset.suffix || "";
+      const dur = 1300;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals).replace(".", ",") + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    setTimeout(() => document.querySelectorAll("[data-count]").forEach(countUp), 350);
+
+    // Tahun footer otomatis
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
